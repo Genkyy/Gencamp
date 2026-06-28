@@ -1,73 +1,148 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Hammer, Users, Camera, Mountain, Truck } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const services = [
-  { icon: Hammer, title: "Jasa Pemasangan Tenda", desc: "Tinggal terima beres, tenda Anda akan kami pasangkan di lokasi pilihan dengan rapi.", color: "bg-forest" },
-  { icon: Users, title: "Pemandu Profesional (Guide)", desc: "Jangan khawatir tersesat, tim ahli kami siap memandu perjalanan Anda ke puncak tertinggi.", color: "bg-primary" },
-  { icon: Camera, title: "Dokumentasi Outdoor (Cinematic)", desc: "Abadikan momen epik Anda dengan cinematic video & foto dari tim fotografer kami.", color: "bg-secondary" },
-  { icon: Mountain, title: "Trip Organizer", desc: "Kami bantu rencanakan perjalanan camping grup Anda, mulai dari transportasi hingga konsumsi.", color: "bg-accent" },
-  { icon: Truck, title: "Antar-Jemput Alat", desc: "Alat kami antar langsung ke depan pintu Anda dan kami ambil kembali setelah selesai.", color: "bg-moss" },
+  {
+    title: "Pemasangan Tenda",
+    desc: "Tim profesional akan menyiapkan tenda Anda. Anda tinggal datang dan beristirahat tanpa lelah memaku pasak.",
+    features: [
+      "Setup tepat waktu",
+      "Pengecekan keamanan",
+      "Bongkar saat selesai",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    title: "Guide Petualangan",
+    desc: "Panduan ahli untuk pengalaman aman dan terarah. Cocok untuk pendaki pemula atau keluarga.",
+    features: [
+      "Guide bersertifikat",
+      "Briefing keselamatan",
+      "Pendampingan rute",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    title: "Dokumentasi Drone",
+    desc: "Abadikan momen dengan foto udara kelas atas. Bebaskan diri dari repotnya memegang kamera.",
+    features: [
+      "Foto & video 4K",
+      "Pilot Drone berlisensi",
+      "Highlight reels pendek",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=800&auto=format&fit=crop",
+  },
 ];
 
 export default function Services() {
   return (
-    <section id="jasa" className="section-padding bg-forest overflow-hidden relative">
-      <div className="absolute top-0 right-0 opacity-10 blur-3xl w-96 h-96 bg-accent rounded-full -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 opacity-10 blur-3xl w-96 h-96 bg-primary rounded-full translate-y-1/2 -translate-x-1/2" />
+    <section id="layanan" className="py-20 lg:py-28 px-6 md:px-12 lg:px-20 bg-background relative overflow-hidden flex flex-col justify-center">
       
-      <div className="container mx-auto relative z-10">
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div>
-            <span className="text-sand font-bold text-lg mb-4 block tracking-widest uppercase" data-aos="fade-up">🏕️ Jasa Pendukung</span>
-            <h2 className="text-4xl md:text-6xl font-black text-white leading-tight mb-8" data-aos="fade-up" data-aos-delay="100">Layanan Ekstra Untuk Kenyamanan Anda</h2>
-            <p className="text-white/70 text-lg md:text-xl font-medium leading-relaxed mb-12" data-aos="fade-up" data-aos-delay="200">
-              Gencamp bukan sekadar sewa alat. Kami ingin menjadi partner petualangan seutuhnya bagi Anda. 
-              Nikmati fasilitas tambahan kami agar pengalaman outdoor Anda lebih berkesan.
-            </p>
-            
-            <div className="space-y-6" data-aos="fade-right">
-              {services.map((service, idx) => (
-                <div key={idx} className="flex gap-6 p-6 rounded-3xl bg-white/5 hover:bg-white/10 transition-colors border border-white/10 group cursor-default">
-                  <div className={`w-16 h-16 rounded-2xl ${service.color} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-xl`}>
-                    <service.icon className="text-white w-8 h-8" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white mb-2">{service.title}</h4>
-                    <p className="text-white/60 leading-relaxed text-sm font-medium">{service.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Container limits max width for compactness */}
+      <div className="container mx-auto max-w-6xl relative z-10">
+        
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+           
+           {/* LEFT COLUMN: Sticky Header (Mirrors Products.jsx Sidebar) */}
+           <div className="w-full lg:w-5/12 shrink-0 lg:sticky lg:top-32 text-center lg:text-left">
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-4"
+              >
+                🛠️ Layanan Tambahan
+              </motion.span>
+              
+              <motion.h2
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-foreground mb-4"
+              >
+                Fokus Nikmati <br className="hidden lg:block"/>
+                <span className="text-muted-foreground">Alamnya.</span>
+              </motion.h2>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="hidden lg:block relative"
-          >
-            <div className="relative z-20 rounded-[4rem] overflow-hidden border-8 border-white/10 shadow-3xl">
-              <img 
-                src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=1280" 
-                alt="Adventure Service" 
-                className="w-full h-[800px] object-cover"
-              />
-            </div>
-            
-            {/* Badge Overlay */}
-            <div className="absolute top-20 -left-20 bg-white p-6 rounded-3xl shadow-3xl z-30 flex items-center gap-4 border-2 border-primary animate-bounce-slow">
-              <div className="bg-primary p-3 rounded-full text-white shadow-xl">
-                 <Mountain size={28} />
-              </div>
-              <div className="pr-4">
-                 <span className="block text-2xl font-black text-foreground">Sertifikasi</span>
-                 <span className="text-muted-foreground text-xs font-bold tracking-widest uppercase">Guide Nasional</span>
-              </div>
-            </div>
-          </motion.div>
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6 lg:mb-8 mx-auto lg:mx-0 max-w-sm"
+              >
+                Tinggalkan hal teknis kepada kami. Dari bongkar pasang tenda hingga dokumentasi estetik, kami siap membantu Anda.
+              </motion.p>
+              
+              <motion.a 
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-foreground text-background rounded-full font-bold text-sm hover:bg-primary transition-colors shadow-lg shadow-foreground/20 group mx-auto lg:mx-0"
+              >
+                Konsultasi Sekarang 
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </motion.a>
+           </div>
+
+           {/* RIGHT COLUMN: Compact Horizontal Cards */}
+           <div className="w-full lg:w-7/12 flex flex-col gap-5">
+              {services.map((service, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1, duration: 0.5 }}
+                  className="group flex flex-col sm:flex-row bg-card rounded-[2rem] p-4 sm:p-5 border border-border/60 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 gap-5 sm:gap-6 items-center"
+                >
+                  {/* Square Image Box (Compact) */}
+                  <div className="w-full sm:w-36 md:w-44 aspect-video sm:aspect-square relative rounded-2xl overflow-hidden shrink-0 shadow-sm">
+                    <Image 
+                      src={service.image} 
+                      alt={service.title} 
+                      fill 
+                      className="object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-out" 
+                    />
+                    {/* Subtle color overlay on hover */}
+                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mix-blend-overlay" />
+                  </div>
+                  
+                  {/* Content Area */}
+                  <div className="flex-grow flex flex-col justify-center w-full">
+                    <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors mb-2">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-xs md:text-sm text-muted-foreground mb-4 line-clamp-2 leading-relaxed">
+                      {service.desc}
+                    </p>
+                    
+                    <div className="flex flex-col sm:grid sm:grid-cols-1 gap-2">
+                      {service.features.map((feat, i) => (
+                         <div key={i} className="flex items-start gap-2.5">
+                            <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+                            <span className="text-[11px] md:text-xs font-semibold text-foreground/80">{feat}</span>
+                         </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Hover Arrow Indicator (Mobile hidden for compactness, visible on Desktop hover) */}
+                  <div className="hidden sm:flex shrink-0 w-12 h-12 rounded-full border border-border/50 items-center justify-center opacity-0 group-hover:opacity-100 group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all transform translate-x-[-10px] group-hover:translate-x-0 mr-2">
+                     <ArrowRight size={18} />
+                  </div>
+                  
+                </motion.div>
+              ))}
+           </div>
+
         </div>
       </div>
     </section>

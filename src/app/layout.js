@@ -1,34 +1,31 @@
-import { Inter } from "next/font/google";
+import { Gabarito } from "next/font/google";
 import "./globals.css";
-import AOSInit from "@/components/AOSInit";
 
-const sans = Inter({
-  variable: "--font-sans-custom",
+const gabarito = Gabarito({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
-  title: "Gencamp | Partner Petualangan Camping Anda",
+  title: "Gencamp | Summer Camp for Kids & Families",
   description:
-    "Penyedia sewa alat camping dan jasa outdoor terpercaya. Camping jadi mudah dan seru bersama Gencamp.",
+    "Nestled in breathtaking natural landscapes, Gencamp offers a nurturing and safe space to explore, grow, and belong. Register your child today!",
   keywords:
-    "sewa alat camping, jasa outdoor, camping murah, peralatan camping, gencamp",
+    "summer camp, kids camp, outdoor activities, nature camp, family camp, gencamp",
   openGraph: {
-    title: "Gencamp | Sewa Alat Camping & Jasa Outdoor",
+    title: "Gencamp | Summer Camp for Kids & Families",
     description:
-      "Nikmati petualangan seru tanpa ribet beli perlengkapan. Sewa sekarang di Gencamp!",
+      "Discovering Wonder, Friendship, Adventure, and Life-Long Memories at Gencamp.",
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
-      <body
-        className={`${sans.variable} antialiased font-sans`}
-      >
-        <AOSInit />
+    <html lang="en">
+      <body className={`${gabarito.variable} antialiased`}>
         {children}
       </body>
     </html>

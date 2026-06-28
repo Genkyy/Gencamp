@@ -1,156 +1,141 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { useRef } from "react";
-
-const avatars = [
-  "https://i.pravatar.cc/100?u=hero1",
-  "https://i.pravatar.cc/100?u=hero2",
-  "https://i.pravatar.cc/100?u=hero3",
-  "https://i.pravatar.cc/100?u=hero4",
-];
-
-const socialLinks = [
-  { icon: FaFacebook, href: "#", label: "Facebook" },
-  { icon: FaTwitter, href: "#", label: "Twitter" },
-  { icon: FaInstagram, href: "#", label: "Instagram" },
-];
+import Image from "next/image";
+import { ArrowRight, Star, MapPin } from "lucide-react";
 
 export default function Hero() {
   const containerRef = useRef(null);
   const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 600], [0, 80]);
-  const textY = useTransform(scrollY, [0, 600], [0, -60]);
+
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
+  const scale = useTransform(scrollY, [0, 600], [1, 1.08]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.3 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
 
   return (
     <section
       ref={containerRef}
-      className="relative h-screen min-h-[680px] max-h-[1000px] flex flex-col overflow-hidden bg-[#e8ede5]"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-forest"
     >
-      {/* ─── Background Image with Parallax ─── */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 z-0 scale-[1.03] origin-center"
-      >
+      {/* Background Image with Parallax */}
+      <motion.div style={{ scale }} className="absolute inset-0 z-0">
         <Image
-          src="/images/hero.jpg"
-          alt="Gencamp - Camping di alam bebas"
+          src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2000&auto=format&fit=crop"
+          alt="Suasana camping dengan tenda di alam terbuka"
           fill
-          className="object-cover object-center"
+          className="object-cover brightness-[0.5]"
           priority
-          sizes="100vw"
         />
-        {/* Reduced top gradient to make it less "foggy" */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent" />
-        {/* Subtle bottom vignette for better text contrast if needed */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
       </motion.div>
 
-      {/* ─── Main Content ─── */}
+      {/* Content */}
       <motion.div
-        style={{ y: textY, opacity }}
-        className="relative z-10 flex flex-col items-center justify-center text-center px-16 pt-41"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        style={{ opacity }}
+        className="container mx-auto px-6 relative z-10 text-center max-w-4xl"
       >
+        {/* Tag */}
+        <motion.div
+          variants={itemVariants}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white/70 text-xs font-semibold uppercase tracking-[0.15em] mb-8"
+        >
+          <MapPin size={14} />
+          Partner Petualangan Anda
+        </motion.div>
+
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-3xl sm:text-4xl md:text-[2.8rem] lg:text-5xl font-extrabold text-[#111] max-w-3xl leading-[1.25] text-center"
-          style={{ letterSpacing: "-0.025em" }}
+          variants={itemVariants}
+          className="text-white text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight leading-tight mb-6"
         >
-          Jalani Petualanganmu dengan Perlengkapan Camping Terbaik
+          Camping Jadi Mudah
+          <br />
+          <span className="text-white/50">&amp; Seru Bersama Gencamp</span>
         </motion.h1>
 
         {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-3 text-sm sm:text-base text-black-100 max-w-lg leading-relaxed"
+          variants={itemVariants}
+          className="text-white/60 text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Temukan semua kebutuhan untuk petualangan outdoor berikutnya.
-          Dari tenda berkualitas hingga sleeping bag dan peralatan masak lengkap.
+          Sewa perlengkapan camping premium tanpa ribet. Alat bersih, lengkap,
+          dan siap antar — tinggal berangkat petualangan!
         </motion.p>
 
-        {/* CTA Button */}
+        {/* Action Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-5"
+          variants={itemVariants}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
         >
           <a
-            href="#alat"
-            className="inline-flex items-center bg-[#1a1a1a] hover:bg-[#2d5a27] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl"
+            href="https://wa.me/6281234567890?text=Halo%20Gencamp%2C%20saya%20ingin%20sewa%20alat%20camping"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 bg-white text-forest rounded-full font-semibold text-base hover:scale-[1.03] transition-transform flex items-center gap-3 group shadow-lg"
           >
-            Mulai Sewa
+            Sewa Sekarang
+            <div className="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white group-hover:rotate-45 transition-transform">
+              <ArrowRight size={14} />
+            </div>
           </a>
+          <a
+            href="#produk"
+            className="px-8 py-4 text-white/80 rounded-full font-semibold text-base border border-white/20 hover:bg-white/10 transition-all"
+          >
+            Lihat Perlengkapan
+          </a>
+        </motion.div>
+
+        {/* Social Proof */}
+        <motion.div
+          variants={itemVariants}
+          className="flex items-center justify-center gap-6 pt-6 border-t border-white/10 max-w-sm mx-auto"
+        >
+          <div className="flex gap-0.5 text-accent">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Star key={i} size={14} className="fill-accent text-accent" />
+            ))}
+          </div>
+          <div className="w-px h-4 bg-white/20" />
+          <p className="text-white/40 text-xs font-medium">
+            1.500+ Pelanggan Puas
+          </p>
         </motion.div>
       </motion.div>
 
-      {/* ─── Bottom Left: Happy Customers ─── */}
+      {/* Scroll Indicator */}
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.9 }}
-        className="absolute bottom-13 left-30 z-20 flex flex-col items-start gap-2"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
-        {/* Stacked Avatars */}
-        <div className="flex -space-x-3">
-          {avatars.map((src, i) => (
-            <div
-              key={i}
-              className="w-9 h-9 rounded-full border-2 border-white overflow-hidden shadow-md"
-            >
-              <img src={src} alt={`Customer ${i + 1}`} className="w-full h-full object-cover" />
-            </div>
-          ))}
+        <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+          <motion.div
+            animate={{ opacity: [1, 0.3, 1], y: [0, 8, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity }}
+            className="w-1.5 h-1.5 bg-white/50 rounded-full"
+          />
         </div>
-        {/* Label */}
-        <div className="text-left">
-          <p className="text-[13px] font-bold text-[#C7C7C7]">1.500 + Happy</p>
-          <p className="text-[13px] font-bold text-[#C7C7C7]">Customers</p>
-        </div>
-      </motion.div>
-
-      {/* ─── Bottom Right: Know More button ─── */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 1.0 }}
-        className="absolute bottom-8 right-20 z-20"
-      >
-        <a
-          href="#tentang"
-          className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-lg hover:bg-white text-[#1a1a1a] text-sm font-semibold px-5 py-2.5 rounded-full border border-black/10 shadow-lg transition-all duration-300 hover:scale-105"
-        >
-          Know more
-        </a>
-      </motion.div>
-
-      {/* ─── Right Side: Social Icons ─── */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 1.1 }}
-        className="absolute right-8 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col items-center gap-5"
-      >
-        {/* Vertical line */}
-        <div className="w-[1px] h-16 bg-gray-200/40" />
-        {socialLinks.map(({ icon: Icon, href, label }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            className="w-18 h-3 flex items-center justify-center text-[#FFFFFF]/190 hover:text-[#1a1a1a] transition-all hover:scale-110 duration-200"
-          >
-            <Icon size={17} />
-          </a>
-        ))}
       </motion.div>
     </section>
   );

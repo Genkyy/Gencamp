@@ -1,87 +1,121 @@
 "use client";
 
 import Link from "next/link";
-import { Tent } from "lucide-react";
-import { 
-  FaTwitter, 
-  FaFacebookF, 
-  FaInstagram, 
-  FaPinterestP, 
-  FaDribbble 
-} from "react-icons/fa";
+import { Tent, ArrowUpRight } from "lucide-react";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
-  const navLinks = [
-    { name: "ABOUT US", href: "#tentang" },
-    { name: "ACTIVITIES", href: "#layanan" },
-    { name: "OUR SERVICES", href: "#jasa" },
-    { name: "OUR TEAM", href: "#kontak" },
-    { name: "BLOG", href: "#" },
-  ];
+  const links = {
+    Navigasi: [
+      { name: "Tentang", href: "#tentang" },
+      { name: "Produk", href: "#produk" },
+      { name: "Paket", href: "#paket" },
+    ],
+    Layanan: [
+      { name: "Sewa Alat", href: "#produk" },
+      { name: "Pemasangan", href: "#layanan" },
+      { name: "Guide", href: "#layanan" },
+    ],
+    Bantuan: [
+      { name: "FAQ", href: "#faq" },
+      { name: "Testimoni", href: "#testimoni" },
+      { name: "Kontak", href: "https://wa.me/6281234567890" },
+    ],
+  };
 
-  const socialLinks = [
-    { icon: FaTwitter, href: "#" },
-    { icon: FaFacebookF, href: "#" },
-    { icon: FaInstagram, href: "#" },
-    { icon: FaPinterestP, href: "#" },
-    { icon: FaDribbble, href: "#" },
+  const socials = [
+    {
+      icon: FaInstagram,
+      href: "https://instagram.com/gencamp",
+      label: "Instagram",
+    },
+    {
+      icon: FaWhatsapp,
+      href: "https://wa.me/6281234567890",
+      label: "WhatsApp",
+    },
+    {
+      icon: FaXTwitter,
+      href: "#",
+      label: "Twitter",
+    },
   ];
 
   return (
-    <footer className="bg-[#2d4a22] text-white py-20 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col items-center">
-        
-        {/* Logo & Brand Section */}
-        <div className="flex flex-col items-center mb-16">
-          <div className="flex items-center gap-4 mb-2">
-            <Tent className="w-16 h-16 text-white" strokeWidth={1.5} />
-            <h2 className="text-6xl font-light tracking-[0.2em] uppercase">
-              GENCAMP
-            </h2>
-          </div>
-          <p className="text-sm tracking-[0.5em] font-medium opacity-80 uppercase pl-20">
-            CAMPING & ADVENTURE
-          </p>
-        </div>
-
-        {/* Navigation Section */}
-        <nav className="w-full mb-20">
-          <ul className="flex flex-wrap justify-center gap-x-12 gap-y-6">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link 
-                  href={link.href}
-                  className="text-xs font-bold tracking-[0.2em] hover:text-white/70 transition-colors"
+    <footer className="pt-20 pb-8 bg-forest text-white overflow-hidden">
+      <div className="container mx-auto px-6">
+        {/* Main Grid */}
+        <div className="grid lg:grid-cols-12 gap-12 mb-16">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-6 group">
+              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white group-hover:rotate-12 transition-transform">
+                <Tent size={20} />
+              </div>
+              <span className="text-2xl font-bold tracking-tight">
+                Gencamp
+              </span>
+            </Link>
+            <p className="text-white/40 max-w-xs mb-8 leading-relaxed text-sm">
+              Partner petualangan camping Anda. Sewa perlengkapan premium yang
+              bersih, terawat, dan siap pakai sejak 2019.
+            </p>
+            <div className="flex gap-3">
+              {socials.map((social, i) => (
+                <a
+                  key={i}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-forest transition-all duration-300"
                 >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Social Icons with Lines Section */}
-        <div className="w-full flex items-center gap-8 px-4">
-          <div className="flex-1 h-[1px] bg-white/20"></div>
-          
-          <div className="flex items-center gap-4">
-            {socialLinks.map((social, idx) => (
-              <Link
-                key={idx}
-                href={social.href}
-                className="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-[#2d4a22] transition-all duration-300"
-              >
-                <social.icon size={16} />
-              </Link>
-            ))}
+                  <social.icon size={16} />
+                </a>
+              ))}
+            </div>
           </div>
 
-          <div className="flex-1 h-[1px] bg-white/20"></div>
+          {/* Link Columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
+            {Object.entries(links).map(([title, items]) => (
+              <div key={title}>
+                <h4 className="label-caps text-primary mb-6">{title}</h4>
+                <ul className="space-y-3">
+                  {items.map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        className="text-white/40 hover:text-white transition-colors flex items-center gap-1.5 group text-sm font-medium"
+                      >
+                        {item.name}
+                        <ArrowUpRight
+                          size={12}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Copyright Section (Optional, added for completeness) */}
-        <div className="mt-16 text-[10px] tracking-[0.3em] font-medium opacity-40 uppercase">
-          © 2026 GENCAMP. ALL RIGHTS RESERVED.
+        {/* Bottom Bar */}
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-4">
+          <p className="text-white/25 text-xs font-medium">
+            © 2024 Gencamp. Seluruh hak cipta dilindungi.
+          </p>
+          <div className="flex gap-6 text-white/25 text-xs font-medium">
+            <Link href="#" className="hover:text-white/60 transition-colors">
+              Kebijakan Privasi
+            </Link>
+            <Link href="#" className="hover:text-white/60 transition-colors">
+              Syarat & Ketentuan
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

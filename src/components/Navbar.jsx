@@ -3,130 +3,133 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ShoppingBag, UserCircle2, Tent, Menu, X } from "lucide-react";
+import { Tent, Menu, X, ArrowRight } from "lucide-react";
 
 const navLinks = [
-  { name: "Camping", href: "#alat" },
-  { name: "Pricing", href: "#paket" },
-  { name: "Service", href: "#layanan" },
-  { name: "Contact", href: "#kontak" },
+  { name: "Tentang", href: "#tentang" },
+  { name: "Produk", href: "#produk" },
+  { name: "Paket", href: "#paket" },
+  { name: "Layanan", href: "#layanan" },
+  { name: "Galeri", href: "#galeri" },
+  { name: "FAQ", href: "#faq" },
 ];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-xl shadow-sm py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link href="/" className="flex items-center gap-2 group">
-            <Tent
-              className={`w-6 h-6 transition-colors duration-300 ${
-                scrolled ? "text-[#1a2f1b]" : "text-[#1a2f1b]"
-              }`}
-            />
-            <span
-              className={`text-xl font-bold italic tracking-tight transition-colors duration-300 ${
-                scrolled ? "text-[#1a2f1b]" : "text-[#1a2f1b]"
-              }`}
-            >
-              Gencamp
-            </span>
-          </Link>
-        </motion.div>
+    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 py-4 transition-all duration-500">
+      <motion.div
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        className={`flex items-center justify-between gap-6 px-5 py-2.5 rounded-full border transition-all duration-500 w-full max-w-5xl ${
+          isScrolled
+            ? "bg-card/80 backdrop-blur-xl border-border shadow-lg"
+            : "bg-white/10 border-white/10 backdrop-blur-sm"
+        }`}
+      >
+        {/* Brand */}
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <div className="w-9 h-9 bg-primary rounded-full flex items-center justify-center text-white transition-transform group-hover:rotate-12">
+            <Tent className="w-4 h-4" />
+          </div>
+          <span
+            className={`text-lg font-bold tracking-tight transition-colors duration-500 ${
+              isScrolled ? "text-foreground" : "text-white"
+            }`}
+          >
+            Gencamp
+          </span>
+        </Link>
 
-        {/* Desktop: Center pill nav */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="hidden md:flex items-center bg-white/70 backdrop-blur-xl rounded-full px-2 py-2 shadow-sm border border-black/5"
-        >
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-gray-700 hover:text-black hover:bg-white rounded-full px-5 py-1.5 transition-all duration-200"
+              className={`px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
+                isScrolled
+                  ? "text-muted-foreground hover:text-primary hover:bg-secondary"
+                  : "text-white/60 hover:text-white hover:bg-white/10"
+              }`}
             >
               {link.name}
             </Link>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Desktop: Right icons */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="hidden md:flex items-center gap-2"
-        >
-          <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors">
-            <Search className="w-5 h-5 text-gray-700" />
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors">
-            <ShoppingBag className="w-5 h-5 text-gray-700" />
-          </button>
-          <button className="w-10 h-10 flex items-center justify-center rounded-full bg-[#1a2f1b] hover:bg-[#2d5a27] transition-colors">
-            <UserCircle2 className="w-5 h-5 text-white" />
-          </button>
-        </motion.div>
+        {/* Desktop CTA */}
+        <div className="hidden lg:flex items-center">
+          <a
+            href="https://wa.me/6281234567890"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`py-2.5 px-6 text-sm font-semibold rounded-full transition-all duration-300 ${
+              isScrolled
+                ? "bg-primary text-white hover:opacity-90"
+                : "bg-white text-forest hover:bg-white/90"
+            }`}
+          >
+            Sewa Sekarang
+          </a>
+        </div>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden p-2 rounded-full hover:bg-black/5 transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
+          className={`lg:hidden p-2 rounded-full transition-colors ${
+            isScrolled
+              ? "text-foreground hover:bg-secondary"
+              : "text-white hover:bg-white/10"
+          }`}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
-          {isOpen ? <X size={24} className="text-gray-800" /> : <Menu size={24} className="text-gray-800" />}
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </div>
+      </motion.div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Overlay */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-t border-black/5 shadow-lg"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl lg:hidden p-8 pt-28"
           >
-            <div className="flex flex-col p-6 gap-2">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-base font-medium text-gray-700 py-3 border-b border-gray-100 hover:text-[#2d5a27] transition-colors"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-2xl font-semibold tracking-tight text-foreground hover:text-primary py-3 px-4 rounded-2xl hover:bg-secondary flex items-center justify-between group transition-all"
                 >
                   {link.name}
+                  <ArrowRight
+                    size={20}
+                    className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-muted-foreground"
+                  />
                 </Link>
               ))}
-              <Link
-                href="#paket"
-                className="mt-4 bg-[#1a2f1b] text-white text-center py-3 rounded-full font-bold hover:bg-[#2d5a27] transition-all"
-                onClick={() => setIsOpen(false)}
-              >
-                Sewa Sekarang
-              </Link>
+              <div className="mt-8 pt-6 border-t border-border">
+                <a
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary w-full text-center block"
+                >
+                  Sewa Sekarang
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

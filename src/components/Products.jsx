@@ -2,122 +2,232 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingCart, Star, Eye } from "lucide-react";
+import Image from "next/image";
+import { ShoppingCart, Star, ArrowUpRight } from "lucide-react";
+
+const categories = ["Semua", "Tenda", "Tidur", "Masak", "Pendukung"];
 
 const products = [
-  { id: 1, name: "Tenda Doom 2-3 P", category: "Tidur", price: "35.000", image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=1280", best: true },
-  { id: 2, name: "Tenda Kapasitas 4 P", category: "Tidur", price: "45.000", image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=1280", best: false },
-  { id: 3, name: "Sleeping Bag Polar", category: "Tidur", price: "10.000", image: "https://images.unsplash.com/photo-1549413242-b062ca138769?auto=format&fit=crop&q=80&w=1280", best: false },
-  { id: 4, name: "Kompor Portable", category: "Masak", price: "10.000", image: "https://images.unsplash.com/photo-1598214811370-988365ef571d?auto=format&fit=crop&q=80&w=1280", best: true },
-  { id: 5, name: "Nesting 3 in 1", category: "Masak", price: "10.000", image: "https://images.unsplash.com/photo-1628185567303-31f496468ea3?auto=format&fit=crop&q=80&w=1280", best: false },
-  { id: 6, name: "Kursi Lipat", category: "Pendukung", price: "7.000", image: "https://images.unsplash.com/photo-1596434449261-268e3760a996?auto=format&fit=crop&q=80&w=1280", best: false },
-  { id: 7, name: "Meja Camping", category: "Pendukung", price: "15.000", image: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&q=80&w=1280", best: false },
-  { id: 8, name: "Matras Angin", category: "Tidur", price: "12.000", image: "https://images.unsplash.com/photo-1476041800959-2f6bb412c8ce?auto=format&fit=crop&q=80&w=1280", best: false },
+  {
+    id: 1,
+    name: "Tenda Keluarga 6P",
+    category: "Tenda",
+    price: "Rp 150rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800&auto=format&fit=crop",
+    rating: 4.9,
+    badge: "Terlaris",
+  },
+  {
+    id: 2,
+    name: "Kompor Portable Set",
+    category: "Masak",
+    price: "Rp 45rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1510672981848-a1c4f1cb5ccf?q=80&w=800&auto=format&fit=crop",
+    rating: 4.8,
+  },
+  {
+    id: 3,
+    name: "Sleeping Bag Premium",
+    category: "Tidur",
+    price: "Rp 35rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1445308394109-4ec2920981b1?q=80&w=800&auto=format&fit=crop",
+    rating: 5.0,
+    badge: "Best Quality",
+  },
+  {
+    id: 4,
+    name: "Headlamp LED Pro",
+    category: "Pendukung",
+    price: "Rp 15rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1513628253939-010e64ac66cd?q=80&w=800&auto=format&fit=crop",
+    rating: 4.7,
+  },
+  {
+    id: 5,
+    name: "Nesting Set Lengkap",
+    category: "Masak",
+    price: "Rp 40rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
+    rating: 4.9,
+  },
+  {
+    id: 6,
+    name: "Tenda Dome 2P",
+    category: "Tenda",
+    price: "Rp 85rb",
+    unit: "/ malam",
+    image:
+      "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=800&auto=format&fit=crop",
+    rating: 4.8,
+  },
 ];
 
-const categories = ["Semua", "Tidur", "Masak", "Pendukung"];
-
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("Semua");
+  const [activeTab, setActiveTab] = useState("Semua");
 
-  const filteredProducts = products.filter(
-    (product) => activeCategory === "Semua" || product.category === activeCategory
-  );
+  const allFiltered = activeTab === "Semua"
+      ? products
+      : products.filter((p) => p.category === activeTab);
+      
+  // Tampilkan 3 item dalam 1 baris agar proporsional dan tidak raksasa
+  const displayedProducts = allFiltered.slice(0, 3);
 
   return (
-    <section id="alat" className="section-padding bg-background relative overflow-hidden">
-      <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <span className="text-primary font-bold text-lg mb-4 block tracking-widest uppercase" data-aos="fade-up">🛒 Katalog Alat</span>
-            <h2 className="heading-2" data-aos="fade-up" data-aos-delay="100">Pilih Perlengkapan <br /> Terbaik Untuk Petualangan Kamu</h2>
+    <section id="produk" className="py-12 px-6 md:px-12 lg:px-20 bg-background relative overflow-hidden h-[100dvh] min-h-[700px] flex flex-col justify-center">
+      <div className="container mx-auto max-w-7xl relative z-10 h-full flex flex-col justify-center">
+        
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
+          
+          {/* Left Column: Fixed Header & Filters */}
+          <div className="w-full lg:w-5/12 shrink-0 text-center lg:text-left">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-4"
+            >
+              ⛺ Etalase Sewa
+            </motion.span>
+            
+            <motion.h2
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-foreground mb-4"
+            >
+              Katalog <br className="hidden lg:block"/>
+              <span className="text-muted-foreground">Perlengkapan.</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6 lg:mb-8 mx-auto lg:mx-0 max-w-sm"
+            >
+              Pilih perlengkapan premium. Bersih, wangi, dan 100% siap pakai untuk petualangan Anda.
+            </motion.p>
+
+            {/* Filters */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="flex flex-row flex-wrap justify-center lg:justify-start gap-2 w-full mb-6 lg:mb-0"
+            >
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveTab(cat)}
+                  className={`px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all duration-300 border ${
+                    activeTab === cat
+                      ? "bg-primary text-white border-primary shadow-md"
+                      : "bg-card border-border hover:border-primary/50 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right Column: Refined 1-Row Grid */}
+          <div className="w-full lg:w-7/12 flex flex-col justify-center">
+            <motion.div layout className="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-8">
+              <AnimatePresence mode="popLayout">
+                {displayedProducts.map((product) => (
+                  <motion.div
+                    key={product.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="group cursor-pointer flex flex-col gap-3"
+                  >
+                    {/* Borderless Image Container */}
+                    <div className="relative aspect-[3/4] w-full rounded-[2rem] overflow-hidden bg-muted shadow-sm">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      
+                      {/* Subtle Overlay Gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                      {product.badge && (
+                        <span className="absolute top-4 left-4 px-3 py-1.5 rounded-md bg-white/95 backdrop-blur-sm text-primary text-[10px] font-bold uppercase tracking-widest shadow-sm">
+                          {product.badge}
+                        </span>
+                      )}
+
+                      {/* Quick Add Button */}
+                      <div className="absolute bottom-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <button className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+                          <ShoppingCart size={18} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Clean Typography Content */}
+                    <div className="flex flex-col px-2 mt-2">
+                      <div className="flex justify-between items-start mb-1">
+                        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                          {product.category}
+                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <Star size={12} className="fill-accent text-accent" />
+                          <span className="text-xs font-bold text-foreground">
+                            {product.rating}
+                          </span>
+                        </div>
+                      </div>
+                      
+                      <h4 className="text-base md:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-1 mb-1.5">
+                        {product.name}
+                      </h4>
+                      
+                      <p className="text-base font-bold text-primary">
+                        {product.price} <span className="text-xs text-muted-foreground font-normal">{product.unit}</span>
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {/* View All Link (Minimalist) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="mt-8 text-center lg:text-right px-2"
+            >
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Gencamp%2C%20saya%20ingin%20lihat%20semua%20perlengkapan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors group"
+              >
+                <span>Lihat Semua Koleksi ({allFiltered.length})</span>
+                <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </motion.div>
           </div>
           
-          <div className="flex flex-wrap gap-2 md:gap-4 scroll-smooth overflow-x-auto pb-2 scrollbar-none" data-aos="fade-left">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-8 py-3 rounded-2xl font-bold transition-all whitespace-nowrap ${
-                  activeCategory === cat
-                    ? "bg-primary text-white shadow-lg shadow-primary/30 transform -translate-y-1"
-                    : "bg-muted text-foreground/70 hover:bg-muted/80"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <motion.div 
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product) => (
-              <motion.div
-                key={product.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-sm hover:shadow-2xl hover:border-primary/20 transition-all duration-500 relative"
-              >
-                {/* Image Container */}
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                    <button className="bg-white/90 p-3 rounded-full hover:bg-white transition-transform transform active:scale-90 shadow-xl">
-                      <Eye className="text-primary" size={24} />
-                    </button>
-                    <button className="bg-primary p-3 rounded-full hover:bg-forest transition-transform transform active:scale-90 shadow-xl">
-                      <ShoppingCart className="text-white" size={24} />
-                    </button>
-                  </div>
-                  
-                  {product.best && (
-                    <div className="absolute top-4 left-4 bg-accent text-white px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase shadow-lg z-20 flex items-center gap-1.5">
-                      <Star size={12} fill="currentColor" />
-                      Best Seller
-                    </div>
-                  )}
-                  <div className="absolute top-4 right-4 bg-white/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-foreground z-20">
-                    {product.category}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center justify-between mt-4">
-                    <div className="flex flex-col">
-                      <span className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-0.5">Sewa Per Hari</span>
-                      <span className="text-2xl font-black text-foreground">Rp {product.price}</span>
-                    </div>
-                    <button className="bg-muted px-4 py-2.5 rounded-xl font-bold text-sm text-foreground hover:bg-primary hover:text-white transition-all flex items-center gap-2 group-hover:bg-primary/10 group-hover:text-primary">
-                      Pesan
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-        
-        <div className="mt-16 text-center" data-aos="fade-up">
-           <p className="text-muted-foreground mb-6 font-medium italic">Menemukan apa yang Anda cari? Semua alat sudah melalui tahap pencucian dan steril.</p>
-           <button className="bg-accent text-white px-10 py-5 rounded-3xl font-black text-xl hover:bg-secondary transition-all shadow-xl hover:shadow-accent/40 flex items-center gap-3 mx-auto">
-             Lihat Semua Katalog (50+ Alat)
-             <Eye size={24} />
-           </button>
         </div>
       </div>
     </section>

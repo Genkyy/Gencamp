@@ -1,0 +1,92 @@
+Design Document: Creative Event Landing Page
+Project Inspiration: Team6 UX (via Dribbble)
+
+Target Audience: Professionals, designers, and tech enthusiasts.
+
+1. Design Philosophy
+The design aims to create a sense of urgency and excitement through a "Neo-Brutalist" meets "Modern Tech" aesthetic. It uses large typography, high-contrast colors, and spacious layouts to make the information digestible while maintaining a premium feel.
+
+2. Visual Identity & UI Components
+A. Color Palette
+Primary (Action): Vibrant Electric Purple or Neon Cyan (used for primary CTAs and highlights).
+
+Secondary (Accents): Deep Indigo or Charcoal (used for card backgrounds and secondary sections).
+
+Background: Off-White or Stark White (Light Mode) / Deep Black (Dark Mode variants).
+
+Status/Information: High-contrast lime green or orange for badges (e.g., "Early Bird," "Sold Out").
+
+B. Typography
+Headers: Bold, Sans-Serif (e.g., Inter, Montserrat, or Clash Display). Large font sizes (64px+) for hero headers with tight letter spacing.
+
+Body: Clean, highly legible Sans-Serif (e.g., Satoshi or Roboto).
+
+Accents: Monospaced fonts for dates, times, and technical labels to give a "ticket" or "digital pass" feel.
+
+C. Imagery & Icons
+Photography: High-quality, candid shots of people networking or stage speakers with a slight color overlay/gradient map to match the brand.
+
+Icons: Thin-stroke, geometric icons with rounded corners.
+
+3. Structural Breakdown (Sections)
+1. Global Navigation
+Left: Event Logo.
+
+Center: Menu links (Schedule, Speakers, Venue, Pricing).
+
+Right: Primary CTA button ("Get Tickets") with a distinct border or fill.
+
+2. Hero Section
+Headline: Massive text centered or left-aligned: "THE FUTURE OF DESIGN IS HERE."
+
+Sub-headline: Briefly describes the event value proposition.
+
+Primary CTA: Large button with a hover effect (glow or color shift).
+
+Social Proof: A "People joined" avatar stack showing recent registrants.
+
+3. Event Highlights (Stats)
+A horizontal bar or grid of key numbers:
+
+50+ Speakers
+
+12 Workshops
+
+2000+ Attendees
+
+3 Days of Networking
+
+4. Featured Speakers
+Layout: A horizontally scrollable marquee or a 3-column grid.
+
+Component: Cards featuring high-res portraits, speaker name in bold, and company logo/title in a smaller font.
+
+Interaction: On hover, the image scales slightly or reveals a social media link.
+
+5. Schedule / Agenda
+Tab System: Divided by "Day 1," "Day 2," etc.
+
+Row Design: Each session includes Time, Title, Speaker Name, and a "Track" tag (e.g., #Design, #AI, #Business).
+
+6. Ticket Tiers (Pricing)
+Comparison Cards: 3 distinct tiers (Basic, Pro, VIP).
+
+Visual Cue: The "Pro/Recommended" card is slightly elevated or has a unique border color.
+
+Details: Bulleted list of perks (e.g., Lunch included, Workshop access).
+
+4. Interaction & UX Design
+Sticky Header: The navigation stays visible for easy access to the "Get Tickets" button at any scroll depth.
+
+Micro-interactions: Subtle parallax on hero images and smooth transitions between tabs in the schedule section.
+
+Responsiveness: * Desktop: 12-column grid.
+
+Mobile: Single column stack with a "Bottom Sheet" or sticky footer for the Ticket CTA.
+
+5. Implementation Considerations
+Frontend: React or Next.js for smooth routing and state management (e.g., for the schedule tabs).
+
+Animations: Framer Motion for entrance animations and GSAP for high-performance scroll effects.
+
+Accessibility: High color contrast (WCAG AA compliant) and ARIA labels for the tabbed interface.
